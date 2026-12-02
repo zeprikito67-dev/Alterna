@@ -1,0 +1,75 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"android": "2.2091"
+	},
+	"version": "v1.0.0",
+	"id": "yourname.alternative-spam-corrector",
+	"name": "Alternative Spam Corrector",
+	"developer": "YourName",
+	"description": "Corrige inputs duplicados e fora de ordem no alternative spam da Wave, sem automatizar nada.",
+	"tags": ["gameplay", "utility"],
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Enable Alternative Spam Correction",
+			"description": "Liga/desliga toda a correção. Desligado = o jogo recebe os inputs exatamente como foram feitos.",
+			"default": true
+		},
+		"strength": {
+			"type": "int",
+			"name": "Correction Strength",
+			"description": "0-100. Escala o tempo máximo que um toque sobreposto pode esperar pelo release do dedo anterior. 0 = sem correção.",
+			"default": 75,
+			"min": 0,
+			"max": 100,
+			"control": {
+				"slider": true,
+				"input": true
+			}
+		},
+		"input-buffer-ms": {
+			"type": "int",
+			"name": "Input Buffer (ms)",
+			"description": "Tempo máximo (em ms de jogo, antes de aplicar Strength) que um press sobreposto fica retido esperando o release correspondente. Se o release não vier, o press é descartado.",
+			"default": 40,
+			"min": 0,
+			"max": 100,
+			"control": {
+				"slider": true,
+				"input": true
+			}
+		},
+		"timing-tolerance-ms": {
+			"type": "int",
+			"name": "Input Timing Tolerance (ms)",
+			"description": "Um press só é tratado como sobreposição de alternância se o press anterior tiver menos que isso. Acima disso é considerado hold normal e nada é alterado.",
+			"default": 120,
+			"min": 20,
+			"max": 400,
+			"control": {
+				"slider": true,
+				"input": true
+			}
+		},
+		"mode": {
+			"type": "string",
+			"name": "Correction Mode",
+			"description": "Order and duplicates: corrige ordem e descarta duplicados. Order only: só reordena sobreposições. Duplicates only: só descarta duplicados.",
+			"default": "Order and duplicates",
+			"one-of": ["Order and duplicates", "Order only", "Duplicates only"]
+		},
+		"rhythm-adaptive": {
+			"type": "bool",
+			"name": "Rhythm Adaptive Window",
+			"description": "Limita a janela de retenção a ~45% do período médio dos seus cliques, para spam muito rápido não ser atrasado demais e o ritmo ser preservado.",
+			"default": true
+		},
+		"debug-log": {
+			"type": "bool",
+			"name": "Debug Log",
+			"description": "Registra no log do Geode cada input corrigido. Deixe desligado para uso normal.",
+			"default": false
+		}
+	}
+}

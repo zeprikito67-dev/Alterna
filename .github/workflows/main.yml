@@ -1,0 +1,26 @@
+name: Build Android64
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    name: Android64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          sdk: latest
+          target: Android64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AlternativeSpamCorrector-Android64
+          path: ${{ steps.build.outputs.build-output }}
